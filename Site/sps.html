@@ -1,0 +1,261 @@
+<!-- Файл sps.html --> 
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Высоконагруженные системы на Python: FastAPI, FastStream, SQLAlchemy, Redis, PostgreSQL, Kafka</title>
+<!-- Подключение CSS файла -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<!-- Шапка сайта --> 
+<header> 
+<h1><center>Высоконагруженные системы на Python: проектирование ключевых компонентов</center></h1>
+<p>На связке <strong>FastAPI + FastStream + SQLAlchemy + PostgreSQL + Redis + Kafka</strong> сегодня строится полноценный event-driven бэкенд, который держит тысячи RPS на одном инстансе и масштабируется горизонтально. Ниже – как проектировать каждый слой, где обычно ошибаются и какие паттерны работают.</p>
+
+<hr> 
+
+<h2><center>Разделы сайта</center></h2>
+
+<!-- Переход на другие страницы моего сайта --> 
+
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="about.html">Обо мне</a></li>
+<li><a href="friend.html">Друзья</a></li>
+<li><a href="hobbies.html">Увлечения</a></li>
+<li><a href="group.html">Группа</a></li>
+<li><a href="sps.html">СПС</a></li>
+</ul>
+</nav>
+
+</header> 
+
+
+<!-- Основная информация страницы -->
+
+<main>
+
+<!-- Оглавление -->
+<section>
+<h2>Оглавление</h2>
+<ul>
+<li><a href="#architecture">Общая архитектура</a></li>
+<li><a href="#fastapi">FastAPI: асинхронность и производительность</a></li>
+<li><a href="#sqlalchemy">SQLAlchemy 2.0 async: работа с PostgreSQL</a></li>
+<li><a href="#redis">Redis: кэш, локи, дедупликация</a></li>
+<li><a href="#kafka">Kafka: шина событий и FastStream</a></li>
+<li><a href="#faststream">Что делает FastStream: упрощение работы с брокерами</a></li>
+<li><a href="#principles">Ключевые принципы при интеграции</a></li>
+<li><a href="#scenario">Пример сценария: создание заказа</a></li>
+<li><a href="#checklist">Что проверить на старте</a></li>
+<li><a href="#document">Документация</a></li>
+</ul>
+</section>
+
+</main>
+
+<hr>
+
+<article>
+
+<section id="architecture">
+
+<h2>Схема общей архитектуры</h2>
+
+<figure style="overflow: hidden;">
+<img src="images/architecture-diagram.png" width="1550" height="460" alt="Схема архитектуры высоконагруженной системы: FastAPI, Kafka, PostgreSQL, Redis, FastStream">
+<figcaption style="text-align: center; margin-top: 0.5rem; color: #555;">Схема взаимодействия компонентов: FastAPI, Kafka, PostgreSQL, Redis, FastStream</figcaption>
+</figure>
+
+<h3>Общая архитектура</h3>
+
+<p>Классический профиль такой системы:</p>
+<ul>
+<li><strong>FastAPI</strong> – приём HTTP-трафика (ASGI, Uvicorn), валидация через Pydantic, OpenAPI из коробки;</li>
+<li><strong>PostgreSQL</strong> – источник истины, транзакционные данные;</li>
+<li><strong>SQLAlchemy 2.0</strong> (async-режим) – ORM и работа с БД без блокировки event loop;</li>
+<li><strong>Redis</strong> – кэш, rate limiting, распределённые блокировки, дедупликация;</li>
+<li><strong>Kafka</strong> – шина событий: развязка сервисов, асинхронная обработка, ретраи;</li>
+<li><strong>FastStream</strong> – декларативная работа с Kafka: консюмеры, продюсеры, сериализация, retry-политики.</li>
+</ul>
+
+<p><strong>Главный принцип:</strong> <br><em>HTTP–слой отвечает быстро</em> – приём запроса, запись события, ответ 202 Accepted.<br> Тяжёлая обработка уходит в Kafka–консюмеры.<br> Это ключевое отличие высоконагруженной системы от монолита «получил запрос – сделал всё – вернул ответ».</p>
+
+<pre><code>Client → [FastAPI] → PostgreSQL (транзакция)
+              ↓
+            Kafka (событие) → [FastStream-воркеры] → бизнес-логика
+                                       ↓
+                              Redis (кэш/локи) + PostgreSQL</code></pre>
+
+</section>
+
+<hr>
+
+<section id="fastapi">
+
+<h4>FastAPI: асинхронность и производительность</h4>
+
+<ol>
+<li><strong>Не блокировать event loop.</strong> В <code>async def</code>-хендлерах – только async-библиотеки (asyncpg через SQLAlchemy, httpx вместо requests). Блокирующий код – в обычный <code>def</code>-хендлер: FastAPI сам уведёт его в threadpool, либо явно через <code>run_in_executor</code>.</li>
+<li><strong>Пул воркеров.</strong> Запуск через <code>uvicorn main:app --workers N</code>, где N обычно равно числу ядер. Для процессороёмких задач эффективнее несколько контейнеров с автоскейлингом.</li>
+<li><strong>Зависимости как DI-слой.</strong> <code>Depends</code> – не только аутентификация, но и управление жизненным циклом сессий БД, клиентов и транзакций.</li>
+<li><strong>Pydantic v2</strong> – валидация и сериализация на Rust-ядре, заметный прирост скорости относительно прошлых версий.</li>
+</ol>
+
+</section>
+
+<hr>
+
+<section id="sqlalchemy">
+
+<h4>SQLAlchemy 2.0 async: работа с PostgreSQL</h4>
+
+<p>Асинхронный стек строится на <code>asyncpg</code> – самом быстром драйвере PostgreSQL для Python:</p>
+
+<pre><code>engine = create_async_engine(
+    DATABASE_URL,
+    pool_size=20,          # держим соединения открытыми
+    max_overflow=10,       # разрешаем всплеск
+    pool_pre_ping=True,    # оживляем «протухшие» соединения
+    pool_recycle=1800,
+)</code></pre>
+
+<ul>
+<li><strong>Размер пула</strong> подбирается под входящий трафик, а не под число ядер: одна операция БД – это сетевой вызов. Но у PostgreSQL общий лимит соединений, поэтому при десятках инстансов стоит ставить PgBouncer перед БД.</li>
+<li><strong>Eager loading вместо N+1.</strong> <code>selectinload</code> / <code> joinedload</code> в запросах со связями – классическая причина «локально быстро, в проде таймауты».</li>
+<li><strong>Транзакционный outbox.</strong> Событие пишется в таблицу <code>outbox</code> в той же транзакции, что и данные, а отдельный воркер (или Debezium/CDC) публикует его в Kafka. Это стандарт де-факто для консистентности.</li>
+<li><strong>Миграции</strong> – Alembic, по схеме expand-contract: сначала добавляем nullable-колонку, заполняем, потом делаем NOT NULL – деплой без остановки.</li>
+</ul>
+
+</section>
+
+<hr>  
+
+<section id="redis">
+
+<h4>Redis: кэш, локи, дедупликация</h4>
+
+<ul>
+<li><strong>Кэш-aside.</strong> Читаем из Redis, при промахе — из PostgreSQL, кладём обратно с TTL. Инвалидация — по событиям из Kafka или коротким TTL. От cache stampede защищаемся блокировкойbна пересчёт ключа или ранним обновлением.</li>
+<li><strong>Распределённые блокировки.</strong> <code>redis.lock</code> (или Redlock) для защиты от гонок при конкурентной обработке одного ресурса:</li>
+</ul>
+
+	<pre><code>async with redis.lock(f"lock:order:{order_id}", timeout=10):
+    # критическая секция: только один воркер за раз
+    await process_order(order_id)</code></pre>
+
+<ul>
+<li><strong>Rate limiting и идемпотентность.</strong> Счётчики на <code>INCR</code> с экспирацией для лимитов запросов; <code>SET NX</code> — защита от дубликатов при at-least-once доставке.</li>
+</ul>
+
+<p><strong>Важно:</strong> Redis по умолчанию — кэш, который может терять данные (async persistence). Единственный источник истины в нём не хранят.</p>
+
+</section>
+
+<hr>
+
+<section id="kafka">
+
+<h4>Kafka: шина событий и FastStream</h4>
+
+<p>Разделение ролей топиков — половина успеха:</p>
+<ul>
+<li><code>events.*</code> — доменные события («заказ создан», «платёж проведён»); продюсеры и консюмеры не знают друг о друге;</li>
+<li><code>commands.*</code> — точечные команды с явным получателем;</li>
+<li><code>dlq</code> — dead letter queue: сообщения, не обработанные после N ретраев; обязательно с алертами.</li>
+</ul>
+
+</section>
+
+</article>
+
+<hr>
+
+<aside>
+
+<section id="faststream">
+
+<h4>Что делает FastStream: упрощение работы с брокерами</h4>
+
+<p>FastStream упрощает работу с брокерами сообщений. Он берёт на себя рутину: подключение к брокеру, подписку на топики, десериализацию, валидацию через Pydantic и даже генерацию документации (AsyncAPI). С его помощью легко писать обработчики, которые читают из Kafka, обрабатывают и пишут в другие топики или в БД. Можно комбинировать FastStream с FastAPI: например, FastAPI принимает HTTP-запрос, а внутри вызывает FastStream-обработчик для асинхронной фоновой обработки.</p>
+</section>
+
+<hr>
+
+<section id="principles">
+
+<h4>Ключевые принципы при интеграции</h4>
+
+<strong>Асинхронность везде, где возможно.</strong> Не используйте блокирующие вызовы (например, синхронный <code>requests</code>) внутри асинхронных функций FastAPI — это сведёт на нет преимущество асинхронности. Для работы с Redis тоже берите асинхронные клиенты (aioredis).
+
+<strong>Разделяйте ответственность.</strong> Не смешивайте в одном сервисе логику HTTP-запроса, сложную бизнес-логику и потоковую обработку. Выносите тяжёлые или длительные задачи в отдельные обработчики (через FastStream или фоновые задачи).
+
+<strong>Продумайте отказоустойчивость.</strong> Настройте повторные попытки (retry) для операций с брокерами и БД. Реализуйте обработку ошибок и логирование трассировки, чтобы понимать, где система падает.
+
+<strong>Мониторинг и наблюдаемость.</strong> Настройте сбор метрик (Prometheus/Grafana), логирование (желательно структурированное, например, через structlog) и трассировку запросов — это критически важно для диагностики в высоконагруженной системе.
+
+<strong>Тестирование.</strong> Пишите юнит-тесты для отдельных компонентов и интеграционные тесты для сценариев взаимодействия (например, «FastAPI вызвал FastStream, тот прочитал из Kafka, записал в PostgreSQL и опубликовал в другой топик»).
+
+</section>
+
+<hr>
+
+<section id="scenario">
+
+<h4>Пример сценария: создание заказа</h4>
+
+<p>Допустим, пользователь отправляет запрос на создание заказа. FastAPI принимает запрос, валидирует данные, сохраняет в PostgreSQL через SQLAlchemy. Затем он публикует событие <code>order_created</code> в Kafka через FastStream. Другой сервис подписывается на этот топик, обрабатывает событие (например, обновляет статистику в Redis) и при необходимости отправляет уведомление.</p>
+
+</section>
+
+<hr>
+
+<section id="checklist">
+
+<h4>Что проверить на старте</h4>
+
+<ul>
+<li>Провести нагрузочное тестирование ключевых сценариев до масштабного развёртывания.</li>
+<li>Оценить, где могут возникнуть «бутылочные горлышки» (например, Redis как единая точка отказа для очередей).</li>
+<li>Продумать стратегию миграций схемы данных в PostgreSQL при изменении моделей.</li>
+</ul>
+
+</section>
+
+<hr>
+
+<section id="document">
+
+<h4>Документация</h4>
+
+<p>Официальная документация по ключевым технологиям:</p>
+<ul>
+<li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">FastAPI Documentation</a></li>
+<li><a href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener noreferrer">Apache Kafka Documentation</a></li>
+<li><a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener noreferrer">PostgreSQL Documentation</a></li>
+</ul>
+</section>
+
+</aside>
+
+<hr>
+
+<!-- Ссылка наверх -->
+<p><a href="#top">Вернуться в начало страницы</a></p>
+
+<hr>
+
+<footer>
+<p>&copy; 2026 Высоконагруженные системы на Python. Все права защищены.</p>
+</footer>
+
+<!-- Страница "СПС". --> 
+
+</body>
+</html>
