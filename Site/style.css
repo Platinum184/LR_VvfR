@@ -3,18 +3,98 @@
    ========================================= */
 
 :root {
+    /* Основные цвета */
     --primary-color: #403a3a;                    /* Основной цвет бренда/темы */
     --secondary-color: #f0eee9;                  /* Вторичный нейтральный цвет */
     --accent-color: #c47374;                     /* Акцентный цвет для элементов интерфейса */
     --accent-dark: #9b2d30;                      /* Темная версия акцентного цвета */
-    --text-color: #30382F;                       /* Основной цвет текста */                  
+    --text-color: #30382F;                       /* Основной цвет текста */
     --background-color: #e6e6fa;                 /* Основной цвет фона страницы */
     --card-color: #FFFFFF;                       /* Цвет фона карточек/модулей */
     --border-color: #d1cedd;                     /* Цвет границ элементов */
     --highlight-color: #b8c1f5;                  /* Цвет подсветки/выделения */
     --important-color: #f20d14;                  /* Важный предупреждающий цвет */
-    --footer-color: #cfb7b5;                     /* Цвет теней с прозрачностью */
+    --footer-color: #cfb7b5;                     /* Цвет фона подвала */
     --shadow-color: rgba(101, 63, 60, 0.10);     /* Цвет теней с прозрачностью */
+
+    /* Цвета заголовков */
+    --heading-color: #ffffff;                    /* Цвет заголовка первого уровня */
+    --heading-secondary-color: #660033;          /* Цвет заголовка второго уровня */
+    --heading-tertiary-color: #942222;           /* Цвет заголовка третьего уровня */
+    --heading-fourth-color: #950606;             /* Цвет заголовка четвертого уровня */
+    --heading-fifth-color: #550000;              /* Цвет заголовка пятого уровня */
+    --heading-sixth-color: #550000;              /* Цвет заголовка шестого уровня */
+
+    /* Цвета шапки сайта */
+    --header-background: #e75055;                /* Цвет фона шапки */
+    --header-border: #811d23;                    /* Цвет рамки шапки */
+    --header-text-color: #FFFFFF;                /* Цвет текста шапки */
+    --header-heading-color: #000000;             /* Цвет заголовков в шапке */
+    --header-shadow: rgba(68, 59, 60, 0.3);      /* Цвет тени шапки */
+
+    /* Цвета навигационного меню */
+    --nav-background: #c12f34;                   /* Цвет фона навигационного меню */
+    --nav-border: #ebbcbc;                       /* Цвет рамки навигационного меню */
+    --nav-text-color: #FFFFFF;                   /* Цвет текста навигационного меню */
+    --nav-hover-background: #942222;             /* Цвет фона меню при наведении */
+    --nav-hover-text: #FFFFFF;                   /* Цвет текста меню при наведении */
+
+    /* Цвета главного блока */
+    --main-background: #bec8f4;                  /* Цвет фона главного блока */
+    --main-border: #1d3081;                      /* Цвет рамки главного блока */
+    --main-border-left: #173892;                 /* Цвет левой границы главного блока */
+
+    /* Цвета секции навыков */
+    --skills-background: #ead4ed;                /* Цвет фона секции навыков */
+    --skills-border: #b280c2;                    /* Цвет рамки секции навыков */
+    --skills-border-left: #9336b0;               /* Цвет левой границы секции навыков */
+
+    /* Цвета статей */
+    --article-background: #a0b68b;               /* Цвет фона статей */
+    --article-border: #606b57;                   /* Цвет рамки статей */
+    --article-border-left: #4e5946;              /* Цвет левой границы статей */
+    --article-heading-color: #9336b0;            /* Цвет заголовков статей */
+
+    /* Цвета дополнительных блоков */
+    --aside-background: #e3a9be;                 /* Цвет фона дополнительных блоков */
+    --aside-border: #bc1a54;                     /* Цвет рамки дополнительных блоков */
+    --aside-heading-color: #663f59;              /* Цвет заголовков дополнительных блоков */
+
+    /* Цвета списков */
+    --list-term-color: #9336b0;                  /* Цвет терминов в списке определений */
+
+    /* Цвета ссылок */
+    --link-color: #00765d;                       /* Основной цвет ссылок */
+    --link-visited-color: #443bed;
+
+/* Цвет посещенных ссылок */
+    --link-hover-color: #542a6f;                 /* Цвет ссылок при наведении */
+    --link-active-color: #A13F42;                /* Цвет ссылок в момент нажатия */
+
+    /* Цвета фотографий и подписей */
+    --image-border: #b199b8;                     /* Цвет рамки фотографий */
+    --image-shadow: rgba(68, 59, 60, 0.2);      /* Цвет тени фотографий */
+    --image-caption-color: #000000;              /* Цвет подписей к фотографиям */
+
+    /* Цвета выделения текста */
+    --important-text-color: #9336b0;             /* Цвет важного текста */
+    --highlight-text-color: #000000;             /* Цвет текста внутри выделения */
+    --highlight-background: #b8c1f5;              /* Цвет фона выделенного текста */
+
+    /* Цвета цитат */
+    --blockquote-background: #f4ebef;            /* Цвет фона цитат */
+    --blockquote-text-color: #57444c;            /* Цвет текста цитат */
+    --blockquote-border: #942222;                /* Цвет левой границы цитат */
+
+    /* Цвета разделителей */
+    --hr-color: #000000;                         /* Цвет горизонтального разделителя */
+
+    /* Цвета подвала сайта */
+    --footer-text-color: #000000;                /* Цвет текста подвала */
+
+    /* Дополнительные параметры оформления */
+    --border-radius: 0.8rem;                     /* Стандартное скругление углов */
+    --transition-speed: 0.2s;                    /* Скорость анимации элементов */
 }
 
 /* =========================================
@@ -22,22 +102,22 @@
    ========================================= */
 
 * {
-    box-sizing: border-box;                    /* Учет padding и border в размерах элемента */
+    box-sizing: border-box;                     /* Учет padding и border в размерах элемента */
 }
 
 html {
-    font-size: 100%;                           /* Базовый размер шрифта */
-    scroll-behavior: smooth;                   /* Обеспечивает плавную прокрутку страницы при переходе по якорным ссылкам*/
+    font-size: 100%;                            /* Базовый размер шрифта */
+    scroll-behavior: smooth;                    /* Обеспечивает плавную прокрутку страницы при переходе по якорным ссылкам */
 }
 
 body {
-    margin: 0;                                 /* Центрирование */   
-    padding: 20px;                             /* Сброс внутренних отступов */
-    font-family: 'Times New Roman', serif;     /* Основной шрифт */
-    font-size: 1.6rem;                         /* Базовый размер шрифта */
-    line-height: 1.6;                          /* Межстрочный интервал */
-    color: var(--text-color);                  /* Цвет текста */
-    background-color: var(--background-color); /* Цвет фона */
+    margin: 0;                                  /* Центрирование */
+    padding: 20px;                              /* Внутренние отступы */
+    font-family: 'Times New Roman', serif;      /* Основной шрифт */
+    font-size: 1.2rem;                          /* Базовый размер шрифта */
+    line-height: 1.6;                           /* Межстрочный интервал */
+    color: var(--text-color);                   /* Цвет текста */
+    background-color: var(--background-color);  /* Цвет фона */
 }
 
 /* =========================================
@@ -50,56 +130,56 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Roboto', serif;              /* Основной шрифт */
-    line-height: 1.6;                          /* Межстрочный интервал */
+    font-family: 'Roboto', sans-serif;          /* Основной шрифт */
+    line-height: 1.4;                           /* Межстрочный интервал */
 }
 
 h1 {
-    margin-top: 0;                             /* Убираем верхний отступ */
-    margin-bottom: 1rem;                       /* Добавляем нижний отступ */
-    font-size: 2.4rem;                         /* Размер шрифта */
-    color: #ffffff;                            /* Цвет текста */
-    text-align: center;                        /* Выравнивание по центру */
+    margin-top: 0;                              /* Убираем верхний отступ */
+    margin-bottom: 1rem;                        /* Добавляем нижний отступ */
+    font-size: 2.4rem;                          /* Размер шрифта */
+    color: var(--heading-color);                /* Цвет текста */
+    text-align: center;                         /* Выравнивание по центру */
 }
 
 h2 {
-    margin-top: 0;                             /* Убираем верхний отступ */
-    font-size: 2rem;                           /* Размер шрифта */
-    color: #660033;                            /* Цвет текста */
+    margin-top: 0;                              /* Убираем верхний отступ */
+    font-size: 2rem;                            /* Размер шрифта */
+    color: var(--heading-secondary-color);      /* Цвет текста */
 }
 
 h3 {
-    font-size: 1.8rem;                         /* Размер шрифта */
-    color: #942222;                            /* Цвет текста */
+    font-size: 1.8rem;                          /* Размер шрифта */
+    color: var(--heading-tertiary-color);       /* Цвет текста */
 }
 
 h4 {
-    font-size: 1.6rem;                         /* Размер шрифта */
-    color: #950606;                            /* Цвет текста */
+    font-size: 1.6rem;                          /* Размер шрифта */
+    color: var(--heading-fourth-color);         /* Цвет текста */
 }
 
 h5 {
-    font-size: 1.4rem;                         /* Размер шрифта */
-    color: #550000;                            /* Цвет текста */
+    font-size: 1.4rem;                          /* Размер шрифта */
+    color: var(--heading-fifth-color);          /* Цвет текста */
 }
 
 h6 {
-    font-size: 1.2rem;                         /* Размер шрифта */
-    color: #550000;                            /* Цвет текста */
+    font-size: 1.2rem;                          /* Размер шрифта */
+    color: var(--heading-sixth-color);          /* Цвет текста */
 }
 
 p {
-    margin-top: 0;                             /* Убираем верхний отступ */
-    margin-bottom: 1rem;                       /* Добавляем нижний отступ */
-    text-align: justify;                       /* Выравнивание по ширине */
+    margin-top: 0;                              /* Убираем верхний отступ */
+    margin-bottom: 1rem;                        /* Добавляем нижний отступ */
+    text-align: justify;                        /* Выравнивание по ширине */
 }
 
 strong {
-    font-weight: 700;                          /* Устанавливаем жирность */
+    font-weight: 700;                           /* Устанавливаем жирность */
 }
 
 em {
-    color: #942222;                            /* Цвет текста */
+    color: var(--heading-tertiary-color);       /* Цвет текста */
 }
 
 /* =========================================
@@ -107,29 +187,29 @@ em {
    ========================================= */
 
 header {
-    margin: 0 auto 1.5rem;                     /* Горизонтальное центрирование */      
-    padding: 2rem;                             /* Внутренние отступы */
-    color: #FFFFFF;                            /* Цвет текста */
-    background-color: #e75055;                 /* Фон шапки */
-    border: 2px solid #811d23;                       /* Рамка */
-    border-radius: 1.25rem;                    /* Скругление углов */
-    box-shadow: 0 0.3rem 1rem #443b3c;         /* Тень */
+    margin: 0 auto 1.5rem;                      /* Горизонтальное центрирование */
+    padding: 2rem;                              /* Внутренние отступы */
+    color: var(--header-text-color);            /* Цвет текста */
+    background-color: var(--header-background); /* Фон шапки */
+    border: 2px solid var(--header-border);     /* Рамка */
+    border-radius: 1.25rem;                     /* Скругление углов */
+    box-shadow: 0 0.3rem 1rem var(--header-shadow); /* Тень */
 }
 
 header h1 {
-    color: #000000;                            /* Цвет текста */
+    color: var(--header-heading-color);         /* Цвет текста */
 }
 
 header p {
-    max-width: 48rem;                          /* Ограничиваем ширину текста */
-    margin: 0 auto 1.5rem;                     /* Центрируем блок */
-    text-align: center;                        /* Выравнивание текста по центру */
-    color: #FFFFFF;                            /* Цвет текста */
+    max-width: 48rem;                           /* Ограничиваем ширину текста */
+    margin: 0 auto 1.5rem;                      /* Центрируем блок */
+    text-align: center;                         /* Выравнивание текста по центру */
+    color: var(--header-text-color);            /* Цвет текста */
 }
 
 header h2 {
-    color: #000000;                            /* Цвет текста */
-    margin: 0 auto;                            /* Центрирование */
+    color: var(--header-heading-color);        /* Цвет текста */
+    margin: 0 auto;                             /* Центрирование */
 }
 
 /* =========================================
@@ -137,67 +217,78 @@ header h2 {
    ========================================= */
 
 nav {
-    margin-top: 1.5rem;                        /* Отступ сверху */
-    padding: 1.25rem;                          /* Внутренние отступы */
-    background-color: #c12f34;                 /* Фон меню */
-    border: 1px solid #ebbcbc;                 /* Тонкая рамка */
-    border-radius: 0.9rem;                     /* Скругление углов */
+    margin-top: 1.5rem;                         /* Отступ сверху */
+    padding: 1.25rem;                           /* Внутренние отступы */
+    background-color: var(--nav-background);    /* Фон меню */
+    border: 1px solid var(--nav-border);        /* Тонкая рамка */
+    border-radius: 0.9rem;                      /* Скругление углов */
 }
 
 nav h2 {
-    margin-bottom: 1rem;                       /* Нижний отступ */
-    text-align: center;                        /* Центрирование текста */ 
-    font-size: 1.25rem;                        /* Размер шрифта */
+    margin-bottom: 1rem;                        /* Нижний отступ */
+    text-align: center;                         /* Центрирование текста */
+    font-size: 1.25rem;                         /* Размер шрифта */
+    color: var(--nav-text-color);               /* Цвет текста */
 }
 
 nav ul {
-    display: flex;                             /* Включает гибкую вёрстку */
-    flex-wrap: wrap;                           /* Разрешает перенос элементов */
-    justify-content: center;                   /* Центрирует элементы по горизонтали */
-    gap: 0.65rem;                              /* Расстояние между элементами */
-    margin: 0;                                 /* Сбрасывает стандартные отступы браузера */
-    padding: 0;                                /* Сбрасывает стандартные внутренние отступы браузера */
-    list-style: none;                          /* Убирает маркеры списка (точки/цифры) */
+    display: flex;                              /* Включает гибкую вёрстку */
+    flex-direction: row;
+    flex-wrap: wrap;                            /* Разрешает перенос элементов */
+    justify-content: center;                    /* Центрирует элементы по горизонтали */
+    align-items: center;
+    gap: 0.65rem;                               /* Расстояние между элементами */
+    margin: 0;                                  /* Сбрасывает стандартные отступы браузера */
+    padding: 0;                                 /* Сбрасывает стандартные внутренние отступы браузера */
+    list-style: none;                           /* Убирает маркеры списка (точки/цифры) */
 }
 
 nav li {
-    margin: 0;                                 /* Сбрасывает возможные внешние отступы */
+    margin: 0;                                  /* Сбрасывает возможные внешние отступы */
 }
 
 nav a {
-    display: block;                            /* Делает ссылку блочным элементом */
-    padding: 0.65rem 1rem;                     /* Внутренние отступы */
-    color: #FFFFFF;                            /* Цвет текста */
+    display: block;                             /* Делает ссылку блочным элементом */
+    padding: 0.65rem 1rem;                      /* Внутренние отступы */
+    color: var(--nav-text-color);               /* Цвет текста */
     background-color: transparent;             /* Прозрачный фон по умолчанию */
-    text-align: center;                        /* Центрирование текста внутри кнопки */
+    text-align: center;                         /* Центрирование текста внутри кнопки */
     text-decoration: none;                     /* Убирает подчёркивание ссылки по умолчанию */
-    border: 1px solid transparent;             /* Прозрачная рамка */
-    border-radius: 0.5rem;                     /* Скругление углов */
+    border: 1px solid transparent;              /* Прозрачная рамка */
+    border-radius: 0.5rem;                      /* Скругление углов */
     transition:
-        background-color 0.2s ease,            /* Плавное изменение фона */
-        color 0.2s ease,                       /* Плавное изменение цвета текста */
-        transform 0.2s ease;                   /* Плавное изменение положения */
+        background-color var(--transition-speed) ease, /* Плавное изменение фона */
+        color var(--transition-speed) ease,      /* Плавное изменение цвета текста */
+        transform var(--transition-speed) ease;  /* Плавное изменение положения */
 }
 
 /* Стиль для посещённых ссылок */
+
 nav a:visited {
-    color: #FFFFFF;                            /* Цвет текста для посещённых ссылок */
+    color: var(--nav-text-color);               /* Цвет текста для посещённых ссылок */
 }
 
 /* Стиль при наведении курсора */
+
 nav a:hover {
-    color: #000000;                            /* Цвет текста */
-    background-color: #942222;                 /* Фон */
-    border-color: #ebbcbc;                     /* Цвет рамки */
+    color: var(--nav-hover-text);               /* Цвет текста */
+    background-color: var(--nav-hover-background); /* Фон */
+    border-color: var(--nav-border);            /* Цвет рамки */
     text-decoration: underline;                /* Добавляет подчёркивание при наведении */
     transform: translateY(-2px);               /* Лёгкий подъём кнопки вверх */
 }
 
 /* Стиль при нажатии (активное состояние) */
+
 nav a:active {
-    color: #000000;                            /* Цвет текста */
-    background-color: #942222;                 /* Фон */
-    transform: translateY(0);                  /* Возвращает кнопку в исходное положение */
+    color: var(--nav-hover-text);               /* Цвет текста */
+    background-color: var(--nav-hover-background); /* Фон */
+    transform: translateY(0);                   /* Возвращает кнопку в исходное положение */
+}
+
+nav a:focus-visible {
+    outline: 3px solid var(--nav-border);       /* Выделение ссылки при переходе с клавиатуры */
+    outline-offset: 3px;                         /* Отступ контура от ссылки */
 }
 
 /* =========================================
@@ -205,14 +296,14 @@ nav a:active {
    ========================================= */
 
 main {
-    width: 100%;                               /* Растягиваем на всю доступную ширину */
-    max-width: none;                           /* Максимальная ширина */
-    margin: 0;                                 /* Отступы */
-    padding: 1.5rem;                           /* Внутренние отступы */
-    background-color: #bec8f4;                 /* Фон блока */
-    border: 2px solid #1d3081;                 /* Рамка */
-    border-left: 0.35rem solid #173892;        /* Утолщенная левая граница */
-    border-radius: 1.25rem;                    /* Скругление углов */
+    width: 100%;                                /* Растягиваем на всю доступную ширину */
+    max-width: 70rem;                           /* Максимальная ширина */
+    margin: 0 auto;                             /* Центрирование блока */
+    padding: 1.5rem;                            /* Внутренние отступы */
+    background-color: var(--main-background);  /* Фон блока */
+    border: 2px solid var(--main-border);       /* Рамка */
+    border-left: 0.35rem solid var(--main-border-left); /* Утолщенная левая граница */
+    border-radius: 1.25rem;                     /* Скругление углов */
 }
 
 /* =========================================
@@ -220,23 +311,21 @@ main {
    ========================================= */
 
 section {
-    margin-bottom: 1.5rem;                     /* Отступ снизу */
-    padding: 1.5rem;                           /* Внутренние отступы */
+    margin-bottom: 1.5rem;                      /* Отступ снизу */
+    padding: 1.5rem;                            /* Внутренние отступы */
 }
 
 section h2 {
-    padding-bottom: 0.6rem;                    /* Отступ снизу заголовка */
+    padding-bottom: 0.6rem;                     /* Отступ снизу заголовка */
 }
 
 /* Уникальная секция навыков на about.html */
 
 #skills {
-    background-color: #ead4ed;                 /* Специфичный фон для секции навыков */
-    border-color: #b199b8;                     /* Цвет рамки под фон секции */
-    border: 2px solid #b280c2;                 /* Рамка */
-    border-left: 0.35rem solid #9336b0;        /* Утолщенная левая граница */
-    border-radius: 1.25rem;                    /* Скругление углов */
-
+    background-color: var(--skills-background); /* Специфичный фон для секции навыков */
+    border: 2px solid var(--skills-border);      /* Рамка */
+    border-left: 0.35rem solid var(--skills-border-left); /* Утолщенная левая граница */
+    border-radius: 1.25rem;                     /* Скругление углов */
 }
 
 /* =========================================
@@ -244,16 +333,16 @@ section h2 {
    ========================================= */
 
 article {
-    margin: 1.5rem 0;                          /* Внешние отступы */
-    padding: 1.5rem;                           /* Внутренние отступы */
-    background-color: #a0b68b;                 /* Фон блока */
-    border: 2px solid #606b57;                 /* Тонкая рамка по периметру */
-    border-left: 0.3rem solid #4e5946;         /* Акцентная деталь */
-    border-radius: 0.8rem;                     /* Скругление углов */
+    margin: 1.5rem 0;                           /* Внешние отступы */
+    padding: 1.5rem;                            /* Внутренние отступы */
+    background-color: var(--article-background); /* Фон блока */
+    border: 2px solid var(--article-border);    /* Тонкая рамка по периметру */
+    border-left: 0.3rem solid var(--article-border-left); /* Акцентная деталь */
+    border-radius: var(--border-radius);        /* Скругление углов */
 }
 
 article h2 {
-    color: #9336b0;                            /* Заголовок второго уровня внутри статьи */
+    color: var(--article-heading-color);        /* Заголовок второго уровня внутри статьи */
 }
 
 /* =========================================
@@ -261,16 +350,16 @@ article h2 {
    ========================================= */
 
 aside {
-    margin: 1.5rem 0;                          /* Внешние отступы */  
-    padding: 1.5rem;                           /* Внутренние отступы */
-    background-color: #e3a9be;                 /* Фон блока */
-    border: 2px solid #bc1a54;                 /* Тонкая рамка по периметру */
-    border-left: 0.35rem solid #bc1a54;        /* Акцентная деталь */
-    border-radius: 0.8rem;                     /* Скругление углов */
+    margin: 1.5rem 0;                           /* Внешние отступы */
+    padding: 1.5rem;                            /* Внутренние отступы */
+    background-color: var(--aside-background); /* Фон блока */
+    border: 2px solid var(--aside-border);      /* Тонкая рамка по периметру */
+    border-left: 0.35rem solid var(--aside-border); /* Акцентная деталь */
+    border-radius: var(--border-radius);        /* Скругление углов */
 }
 
 aside h2 {
-    color: #663f59;                            /* Заголовок второго уровня */
+    color: var(--aside-heading-color);          /* Заголовок второго уровня */
 }
 
 /* =========================================
@@ -278,35 +367,35 @@ aside h2 {
    ========================================= */
 
 ul {
-    list-style-type: disc;                     /* Устанавливает круглые маркеры */
+    list-style-type: disc;                      /* Устанавливает круглые маркеры */
 }
 
 ol {
-    list-style-type: decimal;                  /* Устанавливает стандартную десятичную нумерацию */
+    list-style-type: decimal;                   /* Устанавливает стандартную десятичную нумерацию */
 }
 
 li {
-    margin-bottom: 0.45rem;                    /* Добавляет нижний отступ к каждому элементу списка */
+    margin-bottom: 0.45rem;                     /* Добавляет нижний отступ к каждому элементу списка */
 }
 
 li ul {
-    margin-top: 0.5rem;                        /* Добавляет верхний отступ для вложенных списков */
+    margin-top: 0.5rem;                         /* Добавляет верхний отступ для вложенных списков */
 }
 
 dl {
-    margin: 0;                                 /* Сбрасывает внешние отступы */
-    padding-left: 0.5rem;                      /* Задает небольшой внутренний отступ слева */
+    margin: 0;                                  /* Сбрасывает внешние отступы */
+    padding-left: 0.5rem;                       /* Задает небольшой внутренний отступ слева */
 }
 
 dt {
-    margin-top: 0.9rem;                        /* Отступ сверху */
-    color: #9336b0;                            /* Цвет */
-    font-weight: 700;                          /* Жирность текста */
+    margin-top: 0.9rem;                         /* Отступ сверху */
+    color: var(--list-term-color);              /* Цвет */
+    font-weight: 700;                           /* Жирность текста */
 }
 
 dd {
-    margin-top: 0.25rem;                       /* Отступ сверху */
-    margin-bottom: 0.8rem;                     /* Отступ снизу */
+    margin-top: 0.25rem;                        /* Отступ сверху */
+    margin-bottom: 0.8rem;                      /* Отступ снизу */
 }
 
 /* =========================================
@@ -314,22 +403,22 @@ dd {
    ========================================= */
 
 a {
-    color: #009b77;                            /* Задаёт основной цвет */
-    text-decoration: none;                     /* Убирает стандартное подчёркивание */
-    transition: color 0.2s ease;               /* Добавляет плавную анимацию */
+    color: var(--link-color);                   /* Задаёт основной цвет */
+    text-decoration: none;                      /* Убирает стандартное подчёркивание */
+    transition: color var(--transition-speed) ease; /* Добавляет плавную анимацию */
 }
 
 a:visited {
-    color: #443bed;                            /* Цвет посещённых ссылок */
+    color: var(--link-visited-color);           /* Цвет посещённых ссылок */
 }
 
 a:hover {
-    color: #542a6f;                            /* Цвет ссылки при наведении */
+    color: var(--link-hover-color);             /* Цвет ссылки при наведении */
     text-decoration: underline;                /* Возвращает подчёркивание только в состоянии наведения */
-}                      
+}
 
 a:active {
-    color: #A13F42;                            /* Цвет ссылки в момент нажатия */
+    color: var(--link-active-color);            /* Цвет ссылки в момент нажатия */
 }
 
 /* =========================================
@@ -337,65 +426,80 @@ a:active {
    ========================================= */
 
 figure {
-    margin: 1.5rem auto;                       /* Отступы сверху/снизу и выравнивание по центру */
-    text-align: center;                        /* Центрирование содержимого figure */
+    margin: 1.5rem auto;                        /* Отступы сверху/снизу и выравнивание по центру */
+    text-align: center;                         /* Центрирование содержимого figure */
 }
 
 figure img {
-    display: block;                            /* Убирает отступы, делает изображение блочным элементом */
-    max-width: 100%;                           /* Изображение не выходит за границы родителя */
-    height: auto;                              /* Сохраняет пропорции при масштабировании */
-    margin: 0 auto;                            /* Выравнивание по центру */
-    border: 3px solid #b199b8;                 /* Рамка вокруг изображения */
-    border-radius: 0.9rem;                     /* Скругление углов */
-    box-shadow: 0 0.25rem 0.8rem #646b63;      /* Тень для эффекта объёма */
-    transition: transform 0.25s ease;          /* Плавный переход при наведении */
-} 
+    display: block;                             /* Убирает отступы, делает изображение блочным элементом */
+    max-width: 100%;                            /* Изображение не выходит за границы родителя */
+    height: auto;                               /* Сохраняет пропорции при масштабировании */
+    margin: 0 auto;                             /* Выравнивание по центру */
+    border: 3px solid var(--image-border);      /* Рамка вокруг изображения */
+    border-radius: 0.9rem;                      /* Скругление углов */
+    box-shadow: 0 0.25rem 0.8rem var(--image-shadow); /* Тень для эффекта объёма */
+    transition: transform 0.25s ease;           /* Плавный переход при наведении */
+}
 
 figure img:hover {
-    transform: scale(1.25);                    /* Увеличение изображения при наведении */
+    transform: scale(1.05);                     /* Небольшое увеличение изображения при наведении */
 }
 
 figcaption {
-    margin-top: 0.65rem;                       /* Отступ сверху от изображения */
-    color: #000000;                            /* Цвет текста подписи */
-    font-size: 1.1rem;                         /* Размер шрифта меньше основного */
-    font-style: italic;                        /* Курсивное начертание */
-    font-weight: 600;                          /* Жирный шрифт */
+    margin-top: 0.65rem;                        /* Отступ сверху от изображения */
+    color: var(--image-caption-color);          /* Цвет текста подписи */
+    font-size: 1.1rem;                          /* Размер шрифта меньше основного */
+    font-style: italic;                         /* Курсивное начертание */
+    font-weight: 600;                           /* Жирный шрифт */
 }
 
-.friends-gallery {                             /* Контейнер для сетки друзей */
-    display: grid;                             /* 2 колонки равной ширины */
-    grid-template-columns: repeat(2, 1fr);     /* Промежуток между элементами */
-    gap: 1.5rem;                               /* Расстояние между карточками */
-    padding: 1rem;                             /* Внутренние отступы */
+/* Контейнер для сетки друзей */
+
+.friends-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.friend-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1 1 280px;
+    max-width: 350px;
 }
 
 /* Карточка одного друга */
+
 .friend-card {
-    display: flex;                             /* Гибкая вёрстка */
-    flex-direction: column;                    /* Элементы в столбик */
-    align-items: center;                       /* Выравнивание по центру */
-    text-align: center;                        /* Выравнивание текста по центру */
+    display: flex;                              /* Гибкая вёрстка */
+    flex-direction: column;                     /* Элементы в столбик */
+    align-items: center;                        /* Выравнивание по центру */
+    text-align: center;                         /* Выравнивание текста по центру */
 }
 
 /* Стили для картинки внутри карточки */
+
 .friend-card img {
-    width: 100%;                               /* Занимает всю ширину родителя */
-    max-width: 300px;                          /* Максимальная ширина картинки */
-    height: auto;                              /* Сохраняет пропорции */
-    border-radius: 0.8rem;                     /* Скругление углов */
-    border: 1px solid #b199b8;                 /* Тонкая рамка */
-    box-shadow: 0 0.2rem 0.7rem #443b3c;       /* Тень для выделения */
-    margin-bottom: 0.5rem;                     /* Отступ снизу */
+    width: 100%;                                /* Занимает всю ширину родителя */
+    max-width: 300px;                           /* Максимальная ширина картинки */
+    height: auto;                               /* Сохраняет пропорции */
+    border-radius: var(--border-radius);        /* Скругление углов */
+    border: 1px solid var(--image-border);      /* Тонкая рамка */
+    box-shadow: 0 0.2rem 0.7rem var(--image-shadow); /* Тень для выделения */
+    margin-bottom: 0.5rem;                      /* Отступ снизу */
 }
 
 /* Стили для подписи (figcaption) */
+
 .friend-card figcaption {
-    font-size: 1.1rem;                         /* Увеличенный размер шрифта */
-    color: #000000;                            /* Основной цвет текста */
-    font-weight: 600;                          /* Жирный шрифт */
-    margin: 0;                                 /* Сброс отступов */
+    font-size: 1.1rem;                          /* Размер шрифта */
+    color: var(--image-caption-color);          /* Основной цвет текста */
+    font-weight: 600;                           /* Жирный шрифт */
+    margin: 0;                                  /* Сброс отступов */
 }
 
 /* =========================================
@@ -403,15 +507,15 @@ figcaption {
    ========================================= */
 
 .important {
-    color: #9336b0;                            /* Основной цвет для важных элементов */
-    font-weight: 800;                          /* Жирный шрифт для акцента */
+    color: var(--important-text-color);         /* Основной цвет для важных элементов */
+    font-weight: 800;                           /* Жирный шрифт для акцента */
 }
 
 .highlight {
-    padding: 0.15rem 0.35rem;                  /* Внутренние отступы сверху/снизу и по бокам */
-    color: #000000;                            /* Цвет текста внутри выделения */
-    background-color: #b8c1f5;                 /* Фоновый цвет выделения */
-    border-radius: 0.25rem;                    /* Скругление углов для мягкого вида */
+    padding: 0.15rem 0.35rem;                   /* Внутренние отступы сверху/снизу и по бокам */
+    color: var(--highlight-text-color);         /* Цвет текста внутри выделения */
+    background-color: var(--highlight-background); /* Фоновый цвет выделения */
+    border-radius: 0.25rem;                     /* Скругление углов для мягкого вида */
 }
 
 /* =========================================
@@ -419,13 +523,13 @@ figcaption {
    ========================================= */
 
 blockquote {
-    margin: 1.5rem 0;                          /* Отступы сверху/снизу, без боковых отступов */
-    padding: 1.25rem 1.5rem;                   /* Внутренние отступы для содержимого цитаты */
-    color: #57444c;                            /* Цвет текста цитаты */
-    background-color: #f4ebef;                 /* Светлый фоновый цвет для выделения цитаты */
-    border-left: 0.35rem solid #942222;        /* Акцентная линия слева */
-    border-radius: 0.5rem;                     /* Скругление углов для мягкого вида */
-    font-style: italic;                        /* Курсивное начертание текста для визуального выделения */
+    margin: 1.5rem 0;                           /* Отступы сверху/снизу, без боковых отступов */
+    padding: 1.25rem 1.5rem;                    /* Внутренние отступы для содержимого цитаты */
+    color: var(--blockquote-text-color);        /* Цвет текста цитаты */
+    background-color: var(--blockquote-background); /* Светлый фоновый цвет для выделения цитаты */
+    border-left: 0.35rem solid var(--blockquote-border); /* Акцентная линия слева */
+    border-radius: 0.5rem;                      /* Скругление углов для мягкого вида */
+    font-style: italic;                         /* Курсивное начертание текста для визуального выделения */
 }
 
 /* =========================================
@@ -433,9 +537,9 @@ blockquote {
    ========================================= */
 
 hr {
-    margin: 1.5rem auto;                       /* Отступы */
-    border: 0;                                 /* Убираем стандартные границы hr */
-    border-top: 1px solid #000000;             /* Создаём тонкую верхнюю границу */
+    margin: 1.5rem auto;                        /* Отступы */
+    border: 0;                                  /* Убираем стандартные границы hr */
+    border-top: 1px solid var(--hr-color);      /* Создаём тонкую верхнюю границу */
 }
 
 /* =========================================
@@ -443,18 +547,508 @@ hr {
    ========================================= */
 
 footer {
-    max-width: 70rem;                          /* Максимальная ширина подвала */
-    margin: 0 auto;                            /* Выравнивание по центру */
-    padding: 1.5rem;                           /* Внутренние отступы */
-    color: #000000;                            /* Цвет текста */
-    background-color: var(--footer-color);     /* Цвет фона */
-    border: 2px solid var(--border-color);     /* Цвет рамки */
-    border-radius: 1rem;                       /* Скругление углов */
-    text-align: center;                        /* Выравнивание текста по центру */
+    max-width: 70rem;                           /* Максимальная ширина подвала */
+    margin: 1.5rem auto 0;                      /* Выравнивание по центру */
+    padding: 1.5rem;                            /* Внутренние отступы */
+    color: var(--footer-text-color);            /* Цвет текста */
+    background-color: var(--footer-color);      /* Цвет фона */
+    border: 2px solid var(--border-color);      /* Цвет рамки */
+    border-radius: 1rem;                        /* Скругление углов */
+    text-align: center;                         /* Выравнивание текста по центру */
 }
 
 footer p {
-    margin: 0;                                 /* Сброс стандартных отступов для параграфов */
-    text-align: center;                        /* Выравнивание текста по центру */
-    color: #000000;                            /* Цвет текста */
+    margin: 0;                                  /* Сброс стандартных отступов для параграфов */
+    text-align: center;                         /* Выравнивание текста по центру */
+    color: var(--footer-text-color);            /* Цвет текста */
 }
+
+/* =========================================
+   17. АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+   ========================================= */
+
+
+/* =========================================
+   17. АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+   ========================================= */
+
+/* Планшеты и небольшие экраны */
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+        font-size: 1rem;
+    }
+
+    header,
+    main,
+    footer {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    section {
+        padding: 1rem;
+    }
+
+    .friends-gallery {
+        gap: 1rem;
+    }
+}
+
+/* Смартфоны */
+@media (max-width: 480px) {
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav a {
+        display: block;
+        width: 100%;
+    }
+
+    header {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    figure img:hover {
+        transform: none;
+    }
+}
+
+/* =========================================
+   18. CSS GRID — СТРАНИЦА «ОБО МНЕ»
+   ========================================= */
+
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.about-bio,
+.about-photo {
+    min-width: 0;
+    padding: 1.2rem;
+    border-radius: var(--border-radius);
+}
+
+.about-photo img {
+    width: 100%;
+    max-width: 660px;
+    height: auto;
+}
+
+
+/* =========================================
+   19. СТРУКТУРА СТРАНИЦЫ СПС
+   ========================================= */
+
+/* Основные разделы располагаются друг под другом */
+.sps-page article,
+.sps-page aside {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Каждый раздел занимает отдельную строку */
+.sps-page article section,
+.sps-page aside section {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 1.5rem 0;
+    padding: 1.2rem;
+}
+
+/* Изображения и схемы не выходят за границы */
+.sps-page article img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Код переносится внутри своего блока */
+.sps-page pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Текст и списки не выходят за границы */
+.sps-page p,
+.sps-page li {
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   20. FLEXBOX — КАРТОЧКИ ДРУЗЕЙ
+   ========================================= */
+
+.friends-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.5rem;
+}
+
+.friend-card {
+    flex: 1 1 280px;
+    max-width: 350px;
+    min-width: 0;
+}
+
+
+/* =========================================
+   21. АДАПТИВНОСТЬ GRID И FLEXBOX
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .about-intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sps-page article,
+    .sps-page aside {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    .about-intro-grid {
+        gap: 1rem;
+    }
+
+    .sps-page article,
+    .sps-page aside {
+        grid-template-columns: 1fr;
+    }
+
+    .friend-card {
+        flex-basis: 100%;
+    }
+}
+
+/* =========================================
+   22. ГЛАВНАЯ СТРАНИЦА: БЛОКИ В РЯД
+   ========================================= */
+
+.home-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.home-cards > section {
+    flex: 1 1 280px;
+    margin-bottom: 0;
+}
+
+/* =========================================
+   23. СТРАНИЦА "ОБО МНЕ": ДВЕ КОЛОНКИ
+   ========================================= */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.about-text,
+.about-photo {
+    min-width: 0;
+}
+
+.about-photo img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   24. ГАЛЕРЕЯ ДРУЗЕЙ: FLEXBOX
+   ========================================= */
+
+.friends-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.friend-card {
+    display: flex;
+    flex: 1 1 220px;
+    flex-direction: column;
+    align-items: center;
+
+    max-width: 320px;
+    margin: 0;
+    text-align: center;
+}
+
+/* =================================
+   25. АДАПТИВНОСТЬ САЙТА
+   ================================= */
+
+@media (max-width: 768px) {
+
+    /* Меню становится вертикальным */
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Блоки главной страницы */
+
+    .home-cards {
+        flex-direction: column;
+    }
+
+    /* Фотография и текст располагаются друг под другом */
+
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Галерея друзей */
+
+    .friends-gallery {
+        justify-content: center;
+    }
+
+    /* Уменьшаем внутренние отступы */
+
+    main {
+        padding: 15px;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .sps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .friend-card {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   ИСПРАВЛЕНИЕ РАСПОЛОЖЕНИЯ БЛОКОВ
+   ========================================= */
+
+/* Главный контейнер */
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Секции занимают всю доступную ширину */
+main > section,
+main section {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Страница «Обо мне» */
+.about-intro-grid,
+.about-layout {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* Биография и фотография */
+.about-bio,
+.about-text,
+.about-photo {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Фотография */
+.about-photo img,
+.about-photo figure img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Блок навыков */
+#skills {
+    width: 100%;
+    max-width: none;
+    margin: 24px 0;
+    padding: 24px;
+}
+
+/* Убираем чрезмерное сужение текста */
+main p,
+main li {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Страница СПС */
+.sps-page article,
+.sps-page aside {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.sps-page article section,
+.sps-page aside section {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Планшеты */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .about-intro-grid,
+    .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    #skills {
+        width: 100%;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+        font-size: 1rem;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 12px;
+    }
+
+    #skills {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* Страница СПС: расположение основного содержимого */
+
+.sps-page .sps-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.sps-page .sps-content-grid > article,
+.sps-page .sps-content-grid > aside {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.sps-page .sps-content-grid section {
+    margin-bottom: 1.5rem;
+}
+
+.sps-page figure {
+    max-width: 100%;
+    margin: 1rem 0;
+}
+
+.sps-page figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sps-page pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* Адаптация для планшетов и телефонов */
+
+@media (max-width: 850px) {
+    .sps-page .sps-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Голубая основная часть страницы СПС */
+.sps-page main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 2rem;
+    box-sizing: border-box;
+    background-color: #dff3ff;
+}
+
+

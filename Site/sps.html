@@ -10,7 +10,7 @@
 <!-- Подключение CSS файла -->
 <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
+<body id="top" class="sps-page">
 
 <!-- Шапка сайта --> 
 <header> 
@@ -58,12 +58,9 @@
 </ul>
 </section>
 
-</main>
-
-<hr>
+<div class="sps-content-grid">
 
 <article>
-
 <section id="architecture">
 
 <h2>Схема общей архитектуры</h2>
@@ -142,7 +139,7 @@
 <h4>Redis: кэш, локи, дедупликация</h4>
 
 <ul>
-<li><strong>Кэш-aside.</strong> Читаем из Redis, при промахе — из PostgreSQL, кладём обратно с TTL. Инвалидация — по событиям из Kafka или коротким TTL. От cache stampede защищаемся блокировкойbна пересчёт ключа или ранним обновлением.</li>
+<li><strong>Кэш-aside.</strong> Читаем из Redis, при промахе — из PostgreSQL, кладём обратно с TTL. Инвалидация — по событиям из Kafka или коротким TTL. От cache stampede защищаемся блокировкой на пересчёт ключа или ранним обновлением.</li>
 <li><strong>Распределённые блокировки.</strong> <code>redis.lock</code> (или Redlock) для защиты от гонок при конкурентной обработке одного ресурса:</li>
 </ul>
 
@@ -174,8 +171,6 @@
 </section>
 
 </article>
-
-<hr>
 
 <aside>
 
@@ -243,6 +238,10 @@
 </section>
 
 </aside>
+
+</div> <!-- .sps-content-grid -->
+
+</main>
 
 <hr>
 
