@@ -14,7 +14,7 @@
 
 <!-- Шапка сайта --> 
 <header> 
-<h1><center>Высоконагруженные системы на Python: проектирование ключевых компонентов</center></h1>
+<h1>Высоконагруженные системы на Python: проектирование ключевых компонентов</h1>
 <p>На связке <strong>FastAPI + FastStream + SQLAlchemy + PostgreSQL + Redis + Kafka</strong> сегодня строится полноценный event-driven бэкенд, который держит тысячи RPS на одном инстансе и масштабируется горизонтально. Ниже – как проектировать каждый слой, где обычно ошибаются и какие паттерны работают.</p>
 
 <hr> 
@@ -24,16 +24,19 @@
 <!-- Переход на другие страницы моего сайта --> 
 
 <nav>
-<ul>
-<li><a href="index.html">Главная</a></li>
-<li><a href="about.html">Обо мне</a></li>
-<li><a href="friend.html">Друзья</a></li>
-<li><a href="hobbies.html">Увлечения</a></li>
-<li><a href="group.html">Группа</a></li>
-<li><a href="sps.html">СПС</a></li>
-</ul>
+  <input type="checkbox" id="burger" class="burger-checkbox">
+  <label for="burger" class="burger-label" aria-label="Открыть меню">
+    <span></span><span></span><span></span>
+  </label>
+  <ul class="nav-list">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">Обо мне</a></li>
+    <li><a href="friend.html">Друзья</a></li>
+    <li><a href="hobbies.html">Увлечения</a></li>
+    <li><a href="group.html">Группа</a></li>
+    <li><a href="sps.html">СПС</a></li>
+  </ul>
 </nav>
-
 </header> 
 
 
@@ -65,9 +68,9 @@
 
 <h2>Схема общей архитектуры</h2>
 
-<figure style="overflow: hidden;">
-<img src="images/architecture-diagram.png" width="1550" height="460" alt="Схема архитектуры высоконагруженной системы: FastAPI, Kafka, PostgreSQL, Redis, FastStream">
-<figcaption style="text-align: center; margin-top: 0.5rem; color: #555;">Схема взаимодействия компонентов: FastAPI, Kafka, PostgreSQL, Redis, FastStream</figcaption>
+<figure class="diagram-wrap">
+  <img src="images/architecture-diagram.png" alt="Схема архитектуры высоконагруженной системы: FastAPI, Kafka, PostgreSQL, Redis, FastStream">
+  <figcaption>Схема взаимодействия компонентов: FastAPI, Kafka, PostgreSQL, Redis, FastStream</figcaption>
 </figure>
 
 <h3>Общая архитектура</h3>

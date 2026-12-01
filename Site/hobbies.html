@@ -16,7 +16,7 @@
 
 <header> 
 
-<h1><center>Мои увлечения</center></h1>
+<h1>Мои увлечения</h1>
 
 <p>Здесь вы можете узнать о моих увлечениях и интересах.</p>
 
@@ -27,16 +27,19 @@
 <!-- Переход на другие страницы моего сайта --> 
 
 <nav>
-<ul>
-<li><a href="index.html">Главная</a></li>
-<li><a href="about.html">Обо мне</a></li>
-<li><a href="friend.html">Друзья</a></li>
-<li><a href="hobbies.html">Увлечения</a></li>
-<li><a href="group.html">Группа</a></li>
-<li><a href="sps.html">СПС</a></li>
-</ul>
+  <input type="checkbox" id="burger" class="burger-checkbox">
+  <label for="burger" class="burger-label" aria-label="Открыть меню">
+    <span></span><span></span><span></span>
+  </label>
+  <ul class="nav-list">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">Обо мне</a></li>
+    <li><a href="friend.html">Друзья</a></li>
+    <li><a href="hobbies.html">Увлечения</a></li>
+    <li><a href="group.html">Группа</a></li>
+    <li><a href="sps.html">СПС</a></li>
+  </ul>
 </nav>
-
 </header>
 
 
@@ -58,37 +61,28 @@
 <h2>Мои увлечения</h2>
 
 <div class="friends-gallery">
+  <figure class="friend-card">
+    <img src="images/film.png" alt="Фильмы и сериалы">
+    <figcaption>Фильмы и сериалы.</figcaption>
+  </figure>
 
-<div class="friend-card">
-<figure>
-<img src="images/film.png" width="300" height="300" alt="Фильмы и сериалы">
-<figcaption>Фильмы и сериалы.</figcaption>
-</figure>
+  <figure class="friend-card">
+    <img src="images/music.png" alt="Музыка и танцы">
+    <figcaption>Музыка и танцы.</figcaption>
+  </figure>
+
+  <figure class="friend-card">
+    <img src="images/programming.png" alt="Программирование">
+    <figcaption>Программирование.</figcaption>
+  </figure>
+
+  <figure class="friend-card">
+    <img src="images/friends.png" alt="Общение с друзьями">
+    <figcaption>Общение с друзьями.</figcaption>
+  </figure>
+
 </div>
-
-<div class="friend-card">
-<figure>
-<img src="images/music.png" width="300" height="300" alt="Музыка и танцы">
-<figcaption>Музыка и танцы.</figcaption>
-</figure>
-</div>
-
-<div class="friend-card">
-<figure>
-<img src="images/programming.png" width="300" height="300" alt="Программирование">
-<figcaption>Программирование.</figcaption>
-</figure>
-</div>
-
-<div class="friend-card">
-<figure>
-<img src="images/friends.png" width="300" height="300" alt="Общение с друзьями">
-<figcaption>Общение с друзьями.</figcaption>
-</figure>
 </section>
-</div>
-
-</div>
 
 <hr>
 

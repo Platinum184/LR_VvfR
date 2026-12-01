@@ -16,7 +16,7 @@
 
 <header> 
 
-<h1><center>Друзья</center></h1>
+<h1>Друзья</h1>
 
 <p>Здесь вы можете узнать немного о моих друзьях и их интересах.</p>
 
@@ -27,16 +27,19 @@
 <!-- Переход на другие страницы моего сайта --> 
 
 <nav>
-<ul>
-<li><a href="index.html">Главная</a></li>
-<li><a href="about.html">Обо мне</a></li>
-<li><a href="friend.html">Друзья</a></li>
-<li><a href="hobbies.html">Увлечения</a></li>
-<li><a href="group.html">Группа</a></li>
-<li><a href="sps.html">СПС</a></li>
-</ul>
+  <input type="checkbox" id="burger" class="burger-checkbox">
+  <label for="burger" class="burger-label" aria-label="Открыть меню">
+    <span></span><span></span><span></span>
+  </label>
+  <ul class="nav-list">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">Обо мне</a></li>
+    <li><a href="friend.html">Друзья</a></li>
+    <li><a href="hobbies.html">Увлечения</a></li>
+    <li><a href="group.html">Группа</a></li>
+    <li><a href="sps.html">СПС</a></li>
+  </ul>
 </nav>
-
 </header>
 
 
@@ -54,55 +57,41 @@
 
 <!-- Фотографии моих друзей -->
 
-<section class="friends-gallery">
+<section>
 <h2>Фотографии моих друзей</h2>
 
 <div class="friends-gallery">
+  <figure class="friend-card">
+    <img src="images/ekaterina.png" alt="Фотография Екатерины">
+    <figcaption>Екатерина.</figcaption>
+  </figure>
 
-<div class="friend-card">
-<figure class="friend-card">
-<img src="images/ekaterina.png" width="300" height="300" alt="Фотография Екатерины">
-<figcaption>Екатерина.</figcaption>
-</figure>
-</div>
+  <figure class="friend-card">
+    <img src="images/anastasia.png" alt="Фотография Анастасии">
+    <figcaption>Анастасия.</figcaption>
+  </figure>
 
-<div class="friend-card">
-<figure class="friend-card">
-<img src="images/anastasia.png" width="300" height="300" alt="Фотография Анастасии">
-<figcaption>Анастасия.</figcaption>
-</figure>
-</div>
+  <figure class="friend-card">
+    <img src="images/alexander.png" alt="Фотография Александра">
+    <figcaption>Александр.</figcaption>
+  </figure>
 
-<div class="friend-card">
-<figure class="friend-card">
-<img src="images/alexander.png" width="300" height="300" alt="Фотография Александра">
-<figcaption>Александр.</figcaption>
-</figure>
-</div>
+  <figure class="friend-card">
+    <img src="images/mihail.png" alt="Фотография Михаила">
+    <figcaption>Михаил.</figcaption>
+  </figure>
 
-<div class="friend-card">
-<figure class="friend-card">
-<img src="images/mihail.png" width="300" height="300" alt="Фотография Михаила">
-<figcaption>Михаил.</figcaption>
-</figure>
-</div>
+  <figure class="friend-card">
+    <img src="images/victoria.png" alt="Фотография Виктории">
+    <figcaption>Виктория.</figcaption>
+  </figure>
 
-<div class="friend-card">
-<figure class="friend-card">
-<img src="images/victoria.png" width="300" height="300" alt="Фотография Виктории">
-<figcaption>Виктория.</figcaption>
-</figure>
-</div>
-
-<div class="friend-card">
-<figure class="friend-card">
-<img src="images/ayhan.png" width="300" height="300" alt="Фотография Айхан">
-<figcaption>Айхан.</figcaption>
-</figure>
-</div>
+  <figure class="friend-card">
+    <img src="images/ayhan.png" alt="Фотография Айхан">
+    <figcaption>Айхан.</figcaption>
+  </figure>
 
 </div>
-
 </section>
 
 <hr>

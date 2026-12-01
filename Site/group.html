@@ -16,7 +16,7 @@
 
 <header> 
 
-<h1><center>Моя учебная группа</center></h1>
+<h1>Моя учебная группа</h1>
 
 <p>Здесь вы можете узнать о моей учёбе.</p>
 
@@ -27,16 +27,19 @@
 <!-- Переход на другие страницы моего сайта --> 
 
 <nav>
-<ul>
-<li><a href="index.html">Главная</a></li>
-<li><a href="about.html">Обо мне</a></li>
-<li><a href="friend.html">Друзья</a></li>
-<li><a href="hobbies.html">Увлечения</a></li>
-<li><a href="group.html">Группа</a></li>
-<li><a href="sps.html">СПС</a></li>
-</ul>
+  <input type="checkbox" id="burger" class="burger-checkbox">
+  <label for="burger" class="burger-label" aria-label="Открыть меню">
+    <span></span><span></span><span></span>
+  </label>
+  <ul class="nav-list">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="about.html">Обо мне</a></li>
+    <li><a href="friend.html">Друзья</a></li>
+    <li><a href="hobbies.html">Увлечения</a></li>
+    <li><a href="group.html">Группа</a></li>
+    <li><a href="sps.html">СПС</a></li>
+  </ul>
 </nav>
-
 </header> 
 
 
@@ -70,29 +73,46 @@
 <!-- Дополнительный блок информации о студентах -->
 
 <section>
+<h2>Таблица студентов</h2>
 
-<h2>Студенты моей группы</h2>
-<ul><li><strong>Анастасия</strong>
-<ul>
-<li>Направление: программирование</li>
-</ul></li>
-
-<li><strong>Диана</strong>
-<ul>
-<li>Направление: информационные технологии</li>
-</ul></li>
-
-<li><strong>Айхан</strong>
-<ul>
-<li>Направление: программирование</li>
-</ul></li>
-
-<li><strong>Полина</strong>
-<ul>
-<li>Направление: разработка ПО</li>
-</ul></li>
-</ul>
-
+<div class="table-wrap">
+  <table class="group-table">
+    <thead>
+      <tr>
+        <th>Имя</th>
+        <th>Направление</th>
+        <th>Увлечение</th>
+        <th>Город</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Имя">Анастасия</td>
+        <td data-label="Направление">Программирование</td>
+        <td data-label="Увлечение">Танцы</td>
+        <td data-label="Город">Ставрополь</td>
+      </tr>
+      <tr>
+        <td data-label="Имя">Диана</td>
+        <td data-label="Направление">Информационные технологии</td>
+        <td data-label="Увлечение">Чтение</td>
+        <td data-label="Город">Ставрополь</td>
+      </tr>
+      <tr>
+        <td data-label="Имя">Айхан</td>
+        <td data-label="Направление">Программирование</td>
+        <td data-label="Увлечение">Фотография</td>
+        <td data-label="Город">Ставрополь</td>
+      </tr>
+      <tr>
+        <td data-label="Имя">Полина</td>
+        <td data-label="Направление">Разработка ПО</td>
+        <td data-label="Увлечение">Музыка</td>
+        <td data-label="Город">Ставрополь</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 </section>
 
 <hr>
