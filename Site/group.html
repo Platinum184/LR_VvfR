@@ -75,6 +75,32 @@
 <section>
 <h2>Таблица студентов</h2>
 
+<div class="filter-panel">
+
+    <label for="student-filter">
+        Фильтр по направлению:
+    </label>
+
+    <select id="student-filter">
+
+        <option value="all">Все направления</option>
+
+        <option value="Программирование">
+            Программирование
+        </option>
+
+        <option value="Информационные технологии">
+            Информационные технологии
+        </option>
+
+        <option value="Разработка ПО">
+            Разработка ПО
+        </option>
+
+    </select>
+
+</div>
+
 <div class="table-wrap">
   <table class="group-table">
     <thead>
@@ -105,7 +131,7 @@
         <td data-label="Город">Ставрополь</td>
       </tr>
       <tr>
-        <td data-label="Имя">Полина</td>
+        <td data-label="Имя">Анна</td>
         <td data-label="Направление">Разработка ПО</td>
         <td data-label="Увлечение">Музыка</td>
         <td data-label="Город">Ставрополь</td>
@@ -116,6 +142,89 @@
 </section>
 
 <hr>
+
+<!-- Расписание занятий -->
+<section class="table-section">
+
+    <h2>Расписание занятий</h2>
+
+    <div class="table-wrap">
+
+        <table class="data-table">
+
+            <caption>Расписание учебной группы</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">День</th>
+                    <th scope="col">Время</th>
+                    <th scope="col">Предмет</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td rowspan="3">Понедельник</td>
+                    <td>11:20–12:50</td>
+                    <td>Английский язык</td>
+                </tr>
+
+                <tr>
+                    <td>13:20–14:50</td>
+                    <td>Введение в программирование и алгоритмы</td>
+                </tr>
+
+                <tr>
+                    <td>18:30–20:00</td>
+                    <td>Введение в DevOps</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2">Вторник</td>
+                    <td>08:00–09:30</td>
+                    <td>История России</td>
+                </tr>
+
+		<tr>
+                    <td>09:40–11:10</td>
+                    <td>Информационные технологии и программирование</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2">Среда</td>
+                    <td>15:00–16:30</td>
+                    <td>Введение в программирование и алгоритмы</td>
+                </tr>
+		
+		<tr>
+                    <td>16:50–18:20</td>
+                    <td>Информационные технологии и программирование</td>
+                </tr>
+
+		<tr>
+                    <td rowspan="2">Четверг</td>
+                    <td>08:00–09:30</td>
+                    <td>Алгебра</td>
+                </tr>
+
+		<tr>
+                    <td>09:40–11:10</td>
+                    <td>Введение в программирование и алгоритмы</td>
+                </tr>
+
+		<tr>
+                    <td>Суббота</td>
+                    <td>16:50–18:20</td>
+                    <td>Проектная деятельность</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
 
 <!-- Дополнительный блок информации о направлениях обучения -->
 
@@ -135,6 +244,222 @@
 </dl>
 
 </section>
+
+<!-- Форма регистрации студента -->
+<section class="form-section registration-section">
+
+    <h2>Регистрация студента</h2>
+
+    <p>
+        Заполните форму для регистрации
+        в учебной группе.
+    </p>
+
+    <form
+        action="#"
+        method="post"
+        enctype="multipart/form-data"
+        class="site-form"
+        id="registration-form"
+    >
+
+        <fieldset>
+
+            <legend>Личные данные</legend>
+
+            <label for="first-name">
+                Имя:
+            </label>
+
+            <input
+                type="text"
+                id="first-name"
+                name="first_name"
+                placeholder="Введите имя"
+                minlength="2"
+                maxlength="30"
+                pattern="[А-Яа-яЁёA-Za-z -]+"
+                required
+            >
+
+            <label for="last-name">
+                Фамилия:
+            </label>
+
+            <input
+                type="text"
+                id="last-name"
+                name="last_name"
+                placeholder="Введите фамилию"
+                minlength="2"
+                maxlength="30"
+                pattern="[А-Яа-яЁёA-Za-z -]+"
+                required
+            >
+
+            <label for="birth-date">
+                Дата рождения:
+            </label>
+
+            <input
+                type="date"
+                id="birth-date"
+                name="birth_date"
+                required
+            >
+
+            <label for="registration-email">
+                Электронная почта:
+            </label>
+
+            <input
+                type="email"
+                id="registration-email"
+                name="email"
+                placeholder="example@mail.com"
+                required
+            >
+
+        </fieldset>
+
+
+        <fieldset>
+
+            <legend>Дополнительная информация</legend>
+
+            <p>Пол:</p>
+
+            <label>
+                <input
+                    type="radio"
+                    name="gender"
+                    value="female"
+                    required
+                >
+                Женский
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="gender"
+                    value="male"
+                >
+                Мужской
+            </label>
+
+
+            <label for="country">
+                Страна:
+            </label>
+
+            <select id="country" name="country" required>
+
+                <option value="">
+                    Выберите страну
+                </option>
+
+                <option value="russia">
+                    Россия
+                </option>
+
+                <option value="belarus">
+                    Беларусь
+                </option>
+
+                <option value="kazakhstan">
+                    Казахстан
+                </option>
+
+                <option value="other">
+                    Другая
+                </option>
+
+            </select>
+
+
+            <label for="student-photo">
+                Загрузить фотографию:
+            </label>
+
+            <input
+                type="file"
+                id="student-photo"
+                name="photo"
+                accept="image/*"
+                required
+            >
+
+        </fieldset>
+
+
+        <fieldset>
+
+            <legend>Безопасность аккаунта</legend>
+
+            <label for="password">
+                Пароль:
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                maxlength="30"
+                placeholder="Минимум 8 символов"
+                required
+            >
+
+            <label for="confirm-password">
+                Подтверждение пароля:
+            </label>
+
+            <input
+                type="password"
+                id="confirm-password"
+                name="confirm_password"
+                minlength="8"
+                maxlength="30"
+                placeholder="Повторите пароль"
+                required
+            >
+
+        </fieldset>
+
+
+        <fieldset>
+
+            <legend>Согласие</legend>
+
+            <label class="agreement-label">
+
+                <input
+                    type="checkbox"
+                    name="agreement"
+                    value="accepted"
+                    required
+                >
+
+                Я согласен(на) с условиями регистрации.
+
+            </label>
+
+        </fieldset>
+
+
+        <button type="submit">
+            Зарегистрироваться
+        </button>
+
+        <button type="reset" class="reset-button">
+            Очистить форму
+        </button>
+
+    </form>
+
+</section>
+
 </main>
 
 <hr>
@@ -184,6 +509,94 @@
 </footer>
 
 <!-- Страница "Моя учебная группа". --> 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("registration-form");
+
+    const password = document.getElementById("password");
+
+    const confirmPassword =
+        document.getElementById("confirm-password");
+
+    confirmPassword.addEventListener("input", function () {
+
+        if (password.value !== confirmPassword.value) {
+
+            confirmPassword.setCustomValidity(
+                "Пароли не совпадают"
+            );
+
+        } else {
+
+            confirmPassword.setCustomValidity("");
+
+        }
+
+    });
+
+    password.addEventListener("input", function () {
+
+        confirmPassword.setCustomValidity("");
+
+    });
+
+    form.addEventListener("submit", function (event) {
+
+        if (password.value !== confirmPassword.value) {
+
+            confirmPassword.setCustomValidity(
+                "Пароли не совпадают"
+            );
+
+            confirmPassword.reportValidity();
+
+            event.preventDefault();
+
+        }
+
+    });
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filter = document.getElementById("student-filter");
+
+    const rows = document.querySelectorAll(
+        ".group-table tbody tr"
+    );
+
+    filter.addEventListener("change", function () {
+
+        const selected = filter.value;
+
+        rows.forEach(function (row) {
+
+            const direction = row.cells[1].textContent.trim();
+
+            if (
+                selected === "all" ||
+                direction === selected
+            ) {
+
+                row.style.display = "";
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+</script>
 
 </body>
 </html>

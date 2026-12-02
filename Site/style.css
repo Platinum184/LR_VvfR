@@ -564,72 +564,6 @@ footer p {
 }
 
 /* =========================================
-   17. АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
-   ========================================= */
-
-
-/* =========================================
-   17. АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
-   ========================================= */
-
-/* Планшеты и небольшие экраны */
-@media (max-width: 768px) {
-
-    body {
-        padding: 10px;
-        font-size: 1rem;
-    }
-
-    header,
-    main,
-    footer {
-        padding: 1rem;
-    }
-
-    h1 {
-        font-size: 2rem;
-    }
-
-    h2 {
-        font-size: 1.6rem;
-    }
-
-    section {
-        padding: 1rem;
-    }
-
-    .friends-gallery {
-        gap: 1rem;
-    }
-}
-
-/* Смартфоны */
-@media (max-width: 480px) {
-
-    nav ul {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    nav a {
-        display: block;
-        width: 100%;
-    }
-
-    header {
-        padding: 1rem;
-    }
-
-    h1 {
-        font-size: 1.7rem;
-    }
-
-    figure img:hover {
-        transform: none;
-    }
-}
-
-/* =========================================
    18. CSS GRID — СТРАНИЦА «ОБО МНЕ»
    ========================================= */
 
@@ -807,70 +741,6 @@ footer p {
     max-width: 320px;
     margin: 0;
     text-align: center;
-}
-
-/* =================================
-   25. АДАПТИВНОСТЬ САЙТА
-   ================================= */
-
-@media (max-width: 768px) {
-
-    /* Меню становится вертикальным */
-
-    nav ul {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    /* Блоки главной страницы */
-
-    .home-cards {
-        flex-direction: column;
-    }
-
-    /* Фотография и текст располагаются друг под другом */
-
-    .about-layout {
-        grid-template-columns: 1fr;
-    }
-
-    /* Галерея друзей */
-
-    .friends-gallery {
-        justify-content: center;
-    }
-
-    /* Уменьшаем внутренние отступы */
-
-    main {
-        padding: 15px;
-    }
-
-    body {
-        padding: 10px;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    h1 {
-        font-size: 1.8rem;
-    }
-
-    h2 {
-        font-size: 1.5rem;
-    }
-
-    .sps-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .friend-card {
-        flex-basis: 100%;
-        max-width: 100%;
-    }
-
 }
 
 
@@ -1283,4 +1153,439 @@ main li {
     main > section { order: 1; }
     main > aside   { order: 2; }
     main > article { order: 3; }
+}
+
+/* ==========================================
+   ЛАБОРАТОРНАЯ РАБОТА № 6
+   ФОРМЫ И ТАБЛИЦЫ
+   ========================================== */
+
+
+/* Общие секции */
+
+.form-section,
+.table-section,
+.sps-section {
+
+    margin: 25px 0;
+    padding: 20px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 3px 10px var(--shadow-color);
+
+}
+
+
+/* Заголовки */
+
+.form-section h2,
+.table-section h2,
+.sps-section h2 {
+
+    color: var(--heading-secondary-color);
+
+    margin-bottom: 15px;
+
+}
+
+
+/* Формы */
+
+.site-form {
+
+    max-width: 700px;
+
+    margin: 20px auto;
+
+}
+
+
+.site-form fieldset {
+
+    margin-bottom: 20px;
+
+    padding: 20px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+
+.site-form legend {
+
+    padding: 0 8px;
+
+    font-weight: bold;
+
+    color: var(--heading-secondary-color);
+
+}
+
+
+.site-form label {
+
+    display: block;
+
+    margin: 12px 0 6px;
+
+    font-weight: 500;
+
+}
+
+
+.site-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.site-form select,
+.site-form textarea {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    background-color: var(--card-color);
+
+    color: var(--text-color);
+
+    font: inherit;
+
+    transition: 0.2s;
+
+}
+
+
+/* Поля при наведении */
+
+.site-form input:hover,
+.site-form select:hover,
+.site-form textarea:hover {
+
+    border-color: var(--accent-color);
+
+}
+
+
+/* Поля при фокусе */
+
+.site-form input:focus,
+.site-form select:focus,
+.site-form textarea:focus {
+
+    outline: none;
+
+    border-color: var(--accent-color);
+
+    box-shadow: 0 0 0 3px rgba(196, 115, 116, 0.2);
+
+}
+
+
+/* Отключённые поля */
+
+.site-form input:disabled,
+.site-form select:disabled,
+.site-form textarea:disabled {
+
+    background-color: #e5e5e5;
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+}
+
+
+/* Ошибочные поля */
+
+.site-form input:invalid:not(:placeholder-shown) {
+
+    border-color: #c62828;
+
+}
+
+
+/* Radio и checkbox */
+
+.site-form input[type="radio"],
+.site-form input[type="checkbox"] {
+
+    accent-color: var(--accent-color);
+
+    margin-right: 8px;
+
+}
+
+
+/* Подписи для radio и checkbox */
+
+.site-form label:has(input[type="radio"]),
+.site-form label:has(input[type="checkbox"]) {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+/* Кнопки */
+
+.site-form button {
+
+    padding: 12px 22px;
+
+    margin: 8px 8px 8px 0;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: var(--accent-color);
+
+    color: white;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.site-form button:hover {
+
+    background-color: var(--accent-dark);
+
+}
+
+
+.site-form button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+.site-form .reset-button {
+
+    background-color: #777;
+
+}
+
+
+.site-form .reset-button:hover {
+
+    background-color: #444;
+
+}
+
+
+/* Таблицы */
+
+.table-wrap {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    margin: 20px 0;
+
+}
+
+
+.data-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background-color: var(--card-color);
+
+}
+
+
+.data-table caption {
+
+    padding: 12px;
+
+    text-align: left;
+
+    font-weight: bold;
+
+    color: var(--heading-secondary-color);
+
+}
+
+
+.data-table th,
+.data-table td {
+
+    padding: 12px;
+
+    border: 1px solid var(--border-color);
+
+    text-align: left;
+
+    vertical-align: middle;
+
+}
+
+
+.data-table thead th {
+
+    background-color: var(--nav-background);
+
+    color: var(--nav-text-color);
+
+}
+
+
+.data-table tbody tr:nth-child(even) {
+
+    background-color: var(--secondary-color);
+
+}
+
+
+.data-table tbody tr:hover {
+
+    background-color: var(--highlight-background);
+
+}
+
+
+/* Итоговая строка */
+
+.data-table tfoot {
+
+    font-weight: bold;
+
+    background-color: var(--secondary-color);
+
+}
+
+
+/* Статусы телеметрии */
+
+.status-normal {
+
+    color: #218838;
+
+    font-weight: bold;
+
+}
+
+
+.status-alarm {
+
+    color: #c62828;
+
+    font-weight: bold;
+
+}
+
+
+.row-alarm {
+
+    background-color: #ffe0e0 !important;
+
+}
+
+
+/* Фильтр таблицы */
+
+.filter-panel {
+
+    margin: 20px 0;
+
+    padding: 15px;
+
+    background-color: var(--secondary-color);
+
+    border-radius: 8px;
+
+}
+
+
+.filter-panel select {
+
+    padding: 10px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+}
+
+
+/* Форма регистрации */
+
+.registration-section {
+
+    max-width: 100%;
+
+}
+
+
+.registration-section .agreement-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+/* Адаптивность */
+
+@media (max-width: 600px) {
+
+    .form-section,
+    .table-section,
+    .sps-section {
+
+        padding: 12px;
+
+    }
+
+    .data-table {
+
+        min-width: 550px;
+
+    }
+
+    .site-form fieldset {
+
+        padding: 12px;
+
+    }
+
+    .site-form button {
+
+        width: 100%;
+
+    }
+
 }

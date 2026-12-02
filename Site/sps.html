@@ -58,6 +58,12 @@
 <li><a href="#scenario">Пример сценария: создание заказа</a></li>
 <li><a href="#checklist">Что проверить на старте</a></li>
 <li><a href="#document">Документация</a></li>
+<li><a href="#layers">Архитектурные слои</a></li>
+<li><a href="#interfaces">Матрица интерфейсов</a></li>
+<li><a href="#registry">Реестр компонентов</a></li>
+<li><a href="#configuration">Конфигурирование системы</a></li>
+<li><a href="#telemetry">Мониторинг телеметрии</a></li>
+
 </ul>
 </section>
 
@@ -243,6 +249,446 @@
 </aside>
 
 </div> <!-- .sps-content-grid -->
+
+<!-- Архитектурные слои -->
+<section class="sps-section table-section" id="layers">
+
+    <h2>Архитектурные слои системы</h2>
+
+    <p>
+        Система разделена на несколько логических слоёв,
+        каждый из которых отвечает за определённые функции.
+    </p>
+
+    <div class="table-wrap">
+
+        <table class="data-table">
+
+            <caption>Структура архитектуры</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Слой</th>
+                    <th scope="col">Компоненты</th>
+                    <th scope="col">Назначение</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Представления</td>
+                    <td>Клиент, HTTP API</td>
+                    <td>Приём и передача запросов</td>
+                </tr>
+
+                <tr>
+                    <td>Бизнес-логика</td>
+                    <td>FastAPI, сервисы</td>
+                    <td>Обработка бизнес-операций</td>
+                </tr>
+
+                <tr>
+                    <td>Обработки событий</td>
+                    <td>Kafka, FastStream</td>
+                    <td>Асинхронная обработка сообщений</td>
+                </tr>
+
+                <tr>
+                    <td>Доступа к данным</td>
+                    <td>SQLAlchemy</td>
+                    <td>Работа с базой данных</td>
+                </tr>
+
+                <tr>
+                    <td>Хранения</td>
+                    <td>PostgreSQL, Redis</td>
+                    <td>Хранение и кэширование данных</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Матрица интерфейсов -->
+<section class="sps-section table-section" id="interfaces">
+
+    <h2>Матрица интерфейсов</h2>
+
+    <p>
+        Матрица показывает взаимодействие компонентов
+        между собой и используемые способы обмена данными.
+    </p>
+
+    <div class="table-wrap">
+
+        <table class="data-table">
+
+            <caption>Взаимодействие компонентов системы</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Источник</th>
+                    <th scope="col">Получатель</th>
+                    <th scope="col">Интерфейс</th>
+                    <th scope="col">Назначение</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Клиент</td>
+                    <td>FastAPI</td>
+                    <td>HTTP / REST</td>
+                    <td>Передача запросов</td>
+                </tr>
+
+                <tr>
+                    <td>FastAPI</td>
+                    <td>PostgreSQL</td>
+                    <td>SQL / asyncpg</td>
+                    <td>Работа с данными</td>
+                </tr>
+
+                <tr>
+                    <td>FastAPI</td>
+                    <td>Kafka</td>
+                    <td>Producer</td>
+                    <td>Публикация событий</td>
+                </tr>
+
+                <tr>
+                    <td>Kafka</td>
+                    <td>FastStream</td>
+                    <td>Consumer</td>
+                    <td>Получение событий</td>
+                </tr>
+
+                <tr>
+                    <td>FastStream</td>
+                    <td>Redis</td>
+                    <td>Redis API</td>
+                    <td>Кэширование данных</td>
+                </tr>
+
+                <tr>
+                    <td>FastStream</td>
+                    <td>PostgreSQL</td>
+                    <td>SQLAlchemy</td>
+                    <td>Сохранение результатов</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Реестр компонентов -->
+<section class="sps-section table-section" id="registry">
+
+    <h2>Реестр компонентов системы</h2>
+
+    <div class="table-wrap">
+
+        <table class="data-table">
+
+            <caption>Компоненты высоконагруженной системы</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Группа</th>
+                    <th scope="col">Компонент</th>
+                    <th scope="col">Технология</th>
+                    <th scope="col">Назначение</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th scope="rowgroup" rowspan="2">
+                        Обработка запросов
+                    </th>
+                    <td>API</td>
+                    <td>FastAPI</td>
+                    <td>Обработка HTTP-запросов</td>
+                </tr>
+
+                <tr>
+                    <td>Валидация</td>
+                    <td>Pydantic</td>
+                    <td>Проверка входных данных</td>
+                </tr>
+
+                <tr>
+                    <th scope="rowgroup" rowspan="2">
+                        Хранение данных
+                    </th>
+                    <td>Основная БД</td>
+                    <td>PostgreSQL</td>
+                    <td>Постоянное хранение данных</td>
+                </tr>
+
+                <tr>
+                    <td>Кэш</td>
+                    <td>Redis</td>
+                    <td>Быстрый доступ к данным</td>
+                </tr>
+
+                <tr>
+                    <th scope="rowgroup" rowspan="2">
+                        Обмен сообщениями
+                    </th>
+                    <td>Брокер</td>
+                    <td>Kafka</td>
+                    <td>Передача событий</td>
+                </tr>
+
+                <tr>
+                    <td>Обработчик</td>
+                    <td>FastStream</td>
+                    <td>Обработка сообщений</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Форма конфигурирования -->
+<section class="sps-section form-section" id="configuration">
+
+    <h2>Конфигурирование системы</h2>
+
+    <p>
+        Настройка параметров компонентов
+        высоконагруженной системы.
+    </p>
+
+    <form action="#" method="post" class="site-form">
+
+        <fieldset>
+
+            <legend>Параметры компонента</legend>
+
+            <label for="component-name">
+                Название компонента:
+            </label>
+
+            <input
+                type="text"
+                id="component-name"
+                name="component_name"
+                placeholder="Введите название"
+                required
+            >
+
+            <label for="component-type">
+                Тип компонента:
+            </label>
+
+            <select id="component-type" name="component_type" required>
+
+                <option value="">Выберите тип</option>
+                <option value="api">API</option>
+                <option value="database">База данных</option>
+                <option value="cache">Кэш</option>
+                <option value="broker">Брокер сообщений</option>
+
+            </select>
+
+            <label for="poll-interval">
+                Интервал опроса (мс):
+            </label>
+
+            <input
+                type="number"
+                id="poll-interval"
+                name="poll_interval"
+                min="100"
+                max="60000"
+                value="1000"
+                required
+            >
+
+            <label for="threshold">
+                Пороговое значение:
+            </label>
+
+            <input
+                type="number"
+                id="threshold"
+                name="threshold"
+                min="1"
+                max="100"
+                value="80"
+                required
+            >
+
+        </fieldset>
+
+        <fieldset>
+
+            <legend>Режим работы</legend>
+
+            <label>
+                <input type="radio" name="mode"
+                       value="normal" checked>
+                Нормальный
+            </label>
+
+            <label>
+                <input type="radio" name="mode"
+                       value="test">
+                Тестовый
+            </label>
+
+            <label>
+                <input type="radio" name="mode"
+                       value="debug">
+                Отладочный
+            </label>
+
+        </fieldset>
+
+        <fieldset>
+
+            <legend>Дополнительные параметры</legend>
+
+            <label>
+                <input type="checkbox"
+                       name="logging"
+                       value="enabled">
+                Включить логирование
+            </label>
+
+            <label>
+                <input type="checkbox"
+                       name="notifications"
+                       value="enabled">
+                Включить уведомления
+            </label>
+
+            <label for="component-comment">
+                Комментарий:
+            </label>
+
+            <textarea
+                id="component-comment"
+                name="comment"
+                rows="4"
+                maxlength="500"
+                placeholder="Дополнительная информация..."
+            ></textarea>
+
+        </fieldset>
+
+        <button type="submit">
+            Применить настройки
+        </button>
+
+        <button type="reset" class="reset-button">
+            Сбросить
+        </button>
+
+    </form>
+
+</section>
+
+<!-- Панель мониторинга -->
+<section class="sps-section table-section" id="telemetry">
+
+    <h2>Панель мониторинга телеметрии</h2>
+
+    <p>
+        Демонстрационные показатели работы компонентов системы.
+    </p>
+
+    <div class="table-wrap">
+
+        <table class="data-table telemetry-table">
+
+            <caption>Данные мониторинга</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Время</th>
+                    <th scope="col">Датчик</th>
+                    <th scope="col">Значение</th>
+                    <th scope="col">Единица измерения</th>
+                    <th scope="col">Статус</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>10:00:01</td>
+                    <td>Температура</td>
+                    <td>45.2</td>
+                    <td>°C</td>
+                    <td class="status-normal">Норма</td>
+                </tr>
+
+                <tr>
+                    <td>10:00:02</td>
+                    <td>Давление</td>
+                    <td>101.3</td>
+                    <td>кПа</td>
+                    <td class="status-normal">Норма</td>
+                </tr>
+
+                <tr>
+                    <td>10:00:03</td>
+                    <td>Напряжение</td>
+                    <td>3.28</td>
+                    <td>В</td>
+                    <td class="status-normal">Норма</td>
+                </tr>
+
+                <tr class="row-alarm">
+                    <td>10:00:04</td>
+                    <td>Температура</td>
+                    <td>87.5</td>
+                    <td>°C</td>
+                    <td class="status-alarm">Тревога</td>
+                </tr>
+
+                <tr>
+                    <td>10:00:05</td>
+                    <td>Вибрация</td>
+                    <td>0.02</td>
+                    <td>g</td>
+                    <td class="status-normal">Норма</td>
+                </tr>
+
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="4">
+                        Всего записей телеметрии:
+                    </td>
+                    <td>5</td>
+                </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+
+</section>
 
 </main>
 
